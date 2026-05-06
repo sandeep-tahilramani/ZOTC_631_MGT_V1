@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+	<edmx:Reference Uri="../../catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='S4H')/$value"><edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/></edmx:Reference>
+	<edmx:Reference Uri="../../catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='S4H')/$value"><edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/></edmx:Reference>
+	<edmx:Reference
+		Uri="../../catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='S4H')/$value"><edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/></edmx:Reference>
+	<edmx:Reference Uri="../../../sap/zotc_631_magento_so_v1_srv/$metadata"><edmx:Include Namespace="ZOTC_631_MAGENTO_SO_V1_SRV" Alias="SAP"/></edmx:Reference>
+	<edmx:DataServices>
+		<Schema Namespace="zotc_631_magento_so_v1_anno_mdl.v1" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+			<Annotations Target="ZOTC_631_MAGENTO_SO_V1_SRV.ZC_631_MAGENTO_SOType/HStatusCritical"><Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Hidden"/><Annotation Term="UI.Hidden"/></Annotations>
+			<Annotations Target="ZOTC_631_MAGENTO_SO_V1_SRV.ZC_631_MAGENTO_SOType/IsActiveReset"><Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Hidden"/><Annotation Term="UI.Hidden"/></Annotations>
+			<Annotations Target="ZOTC_631_MAGENTO_SO_V1_SRV.ZC_631_MAGENTO_SOType/IsActiveReprocess"><Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Hidden"/><Annotation Term="UI.Hidden"/></Annotations>
+			<Annotations Target="ZOTC_631_MAGENTO_SO_V1_SRV.ZC_631_MAGENTO_SOType/IsActiveDelete"><Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Hidden"/><Annotation Term="UI.Hidden"/></Annotations>
+			<Annotations Target="ZOTC_631_MAGENTO_SO_V1_SRV.ZC_631_MAGENTO_SOType">
+				<Annotation Term="UI.Facets">
+					<Collection>
+						<Record Type="UI.CollectionFacet"><PropertyValue Property="Label" String="Header"/><PropertyValue Property="ID" String="idCollectionFacet"/>
+							<PropertyValue Property="Facets">
+								<Collection>
+									<Record Type="UI.ReferenceFacet"><PropertyValue Property="Label" String="Order Details"/><PropertyValue Property="ID" String="idOrgData"/><PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#tqOD"/></Record>
+									<Record Type="UI.ReferenceFacet"><PropertyValue Property="Label" String="Date/File Info"/><PropertyValue Property="ID" String="idOrgData1"/><PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#tqDFI"/></Record>
+								</Collection>
+							</PropertyValue>
+						</Record>
+						<Record Type="UI.ReferenceFacet"><PropertyValue Property="Label" String="Messages"/><PropertyValue Property="ID" String="idMSG"/><PropertyValue Property="Target" AnnotationPath="to_msg/@UI.LineItem"/></Record>
+					</Collection>
+				</Annotation>
+				<Annotation Term="UI.FieldGroup" Qualifier="tqDFI">
+					<Record>
+						<PropertyValue Property="Data">
+							<Collection>
+								<Record Type="UI.DataField"><PropertyValue Property="Label" String="Updated By"/><PropertyValue Property="Value" Path="Upnam"/><Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/></Record>
+								<Record Type="UI.DataField"><PropertyValue Property="Label" String="Updated Date"/><PropertyValue Property="Value" Path="Updat"/><Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/></Record>
+								<Record Type="UI.DataField"><PropertyValue Property="Label" String="Created By"/><PropertyValue Property="Value" Path="Ernam"/><Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/></Record>
+								<Record Type="UI.DataField"><PropertyValue Property="Label" String="Creation Date"/><PropertyValue Property="Value" Path="Erdat"/><Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/></Record>
+								<Record Type="UI.DataField"><PropertyValue Property="Label" String="File Name"/><PropertyValue Property="Value" Path="Filename"/><Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/></Record>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+				<Annotation Term="UI.FieldGroup" Qualifier="tqOD">
+					<Record>
+						<PropertyValue Property="Data">
+							<Collection>
+								<Record Type="UI.DataField"><PropertyValue Property="Label" String="Sales Order #"/><PropertyValue Property="Value" Path="Vbeln"/><Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/></Record>
+								<Record Type="UI.DataField"><PropertyValue Property="Label" String="Ship To"/><PropertyValue Property="Value" Path="ShipTo"/><Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/></Record>
+								<Record Type="UI.DataField"><PropertyValue Property="Label" String="Sold To"/><PropertyValue Property="Value" Path="SoldTo"/><Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/></Record>
+								<Record Type="UI.DataField"><PropertyValue Property="Label" String="Plant"/><PropertyValue Property="Value" Path="DeliPlant"/><Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/></Record>
+								<Record Type="UI.DataField"><PropertyValue Property="Label" String="Order Type"/><PropertyValue Property="Value" Path="OrderType"/><Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/></Record>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+				<Annotation Term="UI.HeaderInfo">
+					<Record><PropertyValue Property="TypeName" String="Order"/><PropertyValue Property="TypeNamePlural" String="Orders"/>
+						<PropertyValue Property="Title">
+							<Record Type="UI.DataField"><PropertyValue Property="Label" String="Web Order"/><PropertyValue Property="Value" Path="WebOrdNo"/></Record>
+						</PropertyValue>
+						<PropertyValue Property="Description">
+							<Record Type="UI.DataField"><PropertyValue Property="Label" String="Customer PO"/><PropertyValue Property="Value" Path="CustPo"/></Record>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+				<Annotation Term="UI.Identification">
+					<Collection>
+						<Record Type="UI.DataField"><PropertyValue Property="Label" String="Sales Order"/><PropertyValue Property="Value" Path="Vbeln"/><Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Label" String="Order Type"/><PropertyValue Property="Value" Path="OrderType"/><Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Label" String="Plant"/><PropertyValue Property="Value" Path="DeliPlant"/><Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Label" String="Sold To"/><PropertyValue Property="Value" Path="SoldTo"/><Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Label" String="Updated By"/><PropertyValue Property="Value" Path="Upnam"/><Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Label" String="Updated Date"/><PropertyValue Property="Value" Path="Updat"/><Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Label" String="Created By"/><PropertyValue Property="Value" Path="Ernam"/><Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Label" String="Creation Date"/><PropertyValue Property="Value" Path="Erdat"/><Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Label" String="File Name"/><PropertyValue Property="Value" Path="Filename"/><Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Label" String="Ship To"/><PropertyValue Property="Value" Path="ShipTo"/><Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/></Record>
+					</Collection>
+				</Annotation>
+				<Annotation Term="UI.LineItem">
+					<Collection>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="WebOrdNo"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="CustPo"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="Vbeln"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="OrderType"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="DeliPlant"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="SoldTo"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="ShipTo"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Criticality" Path="HStatusCritical"/><PropertyValue Property="CriticalityRepresentation" EnumMember="UI.CriticalityRepresentationType/WithIcon"/><PropertyValue Property="Value" Path="Hstatus"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="Filename"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="Erdat"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="Ernam"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="Updat"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="Upnam"/></Record>
+					</Collection>
+				</Annotation>
+				<Annotation Term="UI.SelectionFields">
+					<Collection>
+						<PropertyPath>WebOrdNo</PropertyPath>
+						<PropertyPath>CustPo</PropertyPath>
+						<PropertyPath>Vbeln</PropertyPath>
+					</Collection>
+				</Annotation>
+			</Annotations>
+		</Schema>
+	</edmx:DataServices>
+</edmx:Edmx>

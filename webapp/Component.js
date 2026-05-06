@@ -1,0 +1,1 @@
+sap.ui.define(["sap/suite/ui/generic/template/lib/AppComponent"],function(e){return e.extend("ZOTC_631_MGT_V1.Component",{metadata:{manifest:"json"}})});
